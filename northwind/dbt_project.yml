@@ -1,0 +1,32 @@
+name: 'northwind'
+version: '1.0.0'
+
+profile: 'northwind'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+docs-paths: ["docs"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  northwind:
+    raw:
+      materialized: view
+      +docs:
+        node_color: "#cd7f32"
+    staging:
+      materialized: view
+      +docs:
+        node_color: "#c0c0c0"
+    reports:
+      +schema: "gold"
+      materialized: table
+      +docs:
+        node_color: "#e6b530"
